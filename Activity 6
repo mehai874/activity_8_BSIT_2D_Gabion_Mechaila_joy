@@ -1,0 +1,76 @@
+import heapq
+
+class PriorityScheduler:
+    def __init__(self):
+        self.queue = []
+        self.counter = 0
+
+    
+    def add_job(self, job_name, priority):
+        heapq.heappush(
+            self.queue,
+            (-priority, self.counter, job_name)
+        )
+        self.counter += 1
+
+    
+    def release_job(self):
+        if not self.queue:
+            return None
+
+        priority, count, job_name = heapq.heappop(self.queue)
+
+        return job_name, -priority
+
+    
+    def release_all(self):
+        print("Job Release Order:")
+
+        while self.queue:
+            job = self.release_job()
+            print("Job:", job[0], "| Priority:", job[1])
+
+
+
+print("ACTIVITY 6: PRIORITY SCHEDULER")
+
+scheduler = PriorityScheduler()
+
+scheduler.add_job("Job A", 2)
+scheduler.add_job("Job B", 5)
+scheduler.add_job("Job C", 3)
+scheduler.add_job("Job D", 1)
+scheduler.add_job("Job E", 4)
+
+scheduler.release_all()
+
+
+
+print("\nADDITIONAL TEST CASES")
+
+empty_scheduler = PriorityScheduler()
+print("Empty:", empty_scheduler.release_job())
+
+single_scheduler = PriorityScheduler()
+single_scheduler.add_job("Job A", 5)
+print("Single:", single_scheduler.release_job())
+
+
+duplicate_scheduler = PriorityScheduler()
+
+duplicate_scheduler.add_job("Job A", 3)
+duplicate_scheduler.add_job("Job B", 3)
+duplicate_scheduler.add_job("Job C", 3)
+
+print("Duplicates:")
+duplicate_scheduler.release_all()
+
+random_scheduler = PriorityScheduler()
+
+random_scheduler.add_job("Job A", 2)
+random_scheduler.add_job("Job B", 5)
+random_scheduler.add_job("Job C", 1)
+random_scheduler.add_job("Job D", 4)
+
+print("Random:")
+random_scheduler.release_all()
