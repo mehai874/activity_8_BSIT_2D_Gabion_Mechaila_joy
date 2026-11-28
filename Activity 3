@@ -1,0 +1,95 @@
+class MaxHeap:
+    def __init__(self):
+        self.heap = []
+
+    def insert(self, value):
+        self.heap.append(value)
+        self.heapify_up(len(self.heap) - 1)
+
+    def heapify_up(self, index):
+        while index > 0:
+            parent = (index - 1) // 2
+
+            if self.heap[index] > self.heap[parent]:
+                self.heap[index], self.heap[parent] = (
+                    self.heap[parent], self.heap[index]
+                )
+                index = parent
+            else:
+                break
+
+    def extract(self):
+        if not self.heap:
+            return None
+
+        if len(self.heap) == 1:
+            return self.heap.pop()
+
+        largest = self.heap[0]
+        self.heap[0] = self.heap.pop()
+        self.heapify_down(0)
+
+        return largest
+
+    def heapify_down(self, index):
+        size = len(self.heap)
+
+        while True:
+            largest = index
+            left = 2 * index + 1
+            right = 2 * index + 2
+
+            if left < size and self.heap[left] > self.heap[largest]:
+                largest = left
+
+            if right < size and self.heap[right] > self.heap[largest]:
+                largest = right
+
+            if largest == index:
+                break
+
+            self.heap[index], self.heap[largest] = (
+                self.heap[largest], self.heap[index]
+            )
+
+            index = largest
+
+    def size(self):
+        return len(self.heap)
+
+
+
+
+def heap_sort(arr):
+    max_heap = MaxHeap()
+
+    for number in arr:
+        max_heap.insert(number)
+
+    sorted_array = []
+
+    while max_heap.size() > 0:
+        sorted_array.append(max_heap.extract())
+
+    sorted_array.reverse()
+
+    return sorted_array
+
+
+
+
+print("ACTIVITY 3: HEAP SORT")
+
+print("Normal array:", heap_sort([4, 10, 3, 5, 1]))
+
+print("Already sorted:", heap_sort([1, 2, 3, 4, 5]))
+
+print("Reverse sorted:", heap_sort([5, 4, 3, 2, 1]))
+
+print("With duplicates:", heap_sort([4, 2, 4, 1, 2]))
+
+print("Empty array:", heap_sort([]))
+
+print("Single element:", heap_sort([10]))
+
+print("Random sequence:", heap_sort([12, 4, 19, 2, 15, 7]))
