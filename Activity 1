@@ -1,0 +1,92 @@
+class MinHeap:
+    def __init__(self):
+        self.heap = []
+
+    def insert(self, value):
+        self.heap.append(value)
+        self.heapify_up(len(self.heap) - 1)
+
+    def heapify_up(self, i):
+        while i > 0:
+            parent = (i - 1) // 2
+
+            if self.heap[i] < self.heap[parent]:
+                self.heap[i], self.heap[parent] = (
+                    self.heap[parent], self.heap[i]
+                )
+                i = parent
+            else:
+                break
+
+    def peek(self):
+        return self.heap[0] if self.heap else None
+
+    def extract(self):
+        if not self.heap:
+            return None
+
+        if len(self.heap) == 1:
+            return self.heap.pop()
+
+        smallest = self.heap[0]
+        self.heap[0] = self.heap.pop()
+        self.heapify_down(0)
+
+        return smallest
+
+    def heapify_down(self, i):
+        size = len(self.heap)
+
+        while True:
+            smallest = i
+            left = 2 * i + 1
+            right = 2 * i + 2
+
+            if left < size and self.heap[left] < self.heap[smallest]:
+                smallest = left
+
+            if right < size and self.heap[right] < self.heap[smallest]:
+                smallest = right
+
+            if smallest == i:
+                break
+
+            self.heap[i], self.heap[smallest] = (
+                self.heap[smallest], self.heap[i]
+            )
+            i = smallest
+
+    def size(self):
+        return len(self.heap)
+
+
+def test_min_heap(numbers):
+    h = MinHeap()
+
+    for n in numbers:
+        h.insert(n)
+
+    result = []
+    while h.size() > 0:
+        result.append(h.extract())
+
+    return result
+
+
+print("ACTIVITY 1: MIN-HEAP")
+
+numbers = [5, 9, 11, 14, 19, 17, 18, 13]
+h = MinHeap()
+
+for n in numbers:
+    h.insert(n)
+
+print("Inserted:", numbers)
+print("Peek:", h.peek())
+print("Size:", h.size())
+print("Extract:", test_min_heap(numbers))
+
+print("Empty:", test_min_heap([]))
+print("Single:", test_min_heap([10]))
+print("Duplicates:", test_min_heap([5, 3, 5, 2, 3]))
+print("Random:", test_min_heap([12, 4, 19, 2, 15, 7]))
